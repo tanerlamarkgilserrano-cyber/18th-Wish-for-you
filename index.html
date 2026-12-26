@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 body{
   font-family:Georgia,serif;
   background:#fff8e9;
@@ -15,16 +17,19 @@ body{
   min-height:100vh;
   overflow-x:hidden;
 }
+
 .page{
   display:none;
   min-height:100vh;
-  padding:35px 20px;
+  padding:70px 20px 40px;
   align-items:center;
   justify-content:center;
   text-align:center;
   flex-direction:column;
 }
+
 .page.active{display:flex}
+
 .paper{
   background:#fffdf5;
   border:2px solid #e7c77d;
@@ -36,14 +41,27 @@ body{
   position:relative;
   z-index:2;
 }
+
 h1{
   color:#a66d22;
   font-size:clamp(2rem,7vw,3.5rem);
   margin:15px 0;
 }
-h2{color:#a66d22;margin-bottom:15px}
-p{line-height:1.8;margin:15px 0;font-size:1.05rem}
-.small{letter-spacing:4px;font-size:.8rem;color:#a88754}
+
+h2{color:#a66d22;margin:15px 0}
+
+p{
+  line-height:1.8;
+  margin:15px 0;
+  font-size:1.05rem;
+}
+
+.small{
+  letter-spacing:4px;
+  font-size:.8rem;
+  color:#a88754;
+}
+
 button{
   border:0;
   background:#b98235;
@@ -54,7 +72,9 @@ button{
   cursor:pointer;
   margin:12px 5px;
 }
+
 button:hover{background:#916025}
+
 .photo{
   width:100%;
   max-width:350px;
@@ -65,6 +85,16 @@ button:hover{background:#916025}
   border-radius:8px;
   margin:15px auto;
 }
+
+#musicButton{
+  position:fixed;
+  top:15px;
+  right:12px;
+  z-index:20;
+  padding:11px 17px;
+  font-size:.85rem;
+}
+
 .sunflower{
   position:fixed;
   font-size:30px;
@@ -72,10 +102,12 @@ button:hover{background:#916025}
   pointer-events:none;
   animation:sway 3s ease-in-out infinite alternate;
 }
+
 @keyframes sway{
   from{transform:rotate(-15deg) translateY(0)}
   to{transform:rotate(15deg) translateY(-15px)}
 }
+
 .petal{
   position:fixed;
   top:-30px;
@@ -84,24 +116,31 @@ button:hover{background:#916025}
   animation:fall linear forwards;
   z-index:1;
 }
+
 @keyframes fall{
-  to{transform:translateY(110vh) rotate(500deg);opacity:0}
+  to{
+    transform:translateY(110vh) rotate(500deg);
+    opacity:0;
+  }
 }
-#musicButton{
-  position:fixed;
-  top:15px;
-  right:12px;
-  z-index:10;
-  padding:10px 16px;
-  font-size:.85rem;
+
+footer{
+  font-size:.8rem;
+  color:#a88754;
+  margin-top:20px;
 }
-footer{font-size:.8rem;color:#a88754;margin-top:20px}
 </style>
 </head>
 
 <body>
 
-<button id="musicButton" onclick="toggleMusic()">♫ Music Off</button>
+<button id="musicButton" onclick="toggleMusic()">
+♫ Tap to Play Music
+</button>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="18%20VIOLIN%20COVER%20One%20Direction%2010YearsOfOneDirection.mp3" type="audio/mpeg">
+</audio>
 
 <div class="sunflower" style="top:8%;left:5%">🌻</div>
 <div class="sunflower" style="top:25%;right:6%;animation-delay:.5s">🌻</div>
@@ -109,10 +148,8 @@ footer{font-size:.8rem;color:#a88754;margin-top:20px}
 <div class="sunflower" style="bottom:15%;right:7%;animation-delay:1.5s">🌻</div>
 <div class="sunflower" style="top:55%;left:2%;animation-delay:.8s">🌻</div>
 <div class="sunflower" style="top:70%;right:3%;animation-delay:1.2s">🌻</div>
-
-<audio id="bgMusic" loop>
-  <source src="birthday-music.mp3" type="audio/mpeg">
-</audio>
+<div class="sunflower" style="top:43%;left:12%;animation-delay:1.8s">🌻</div>
+<div class="sunflower" style="top:40%;right:12%;animation-delay:.7s">🌻</div>
 
 <section class="page active" id="page1">
   <div class="paper">
@@ -162,9 +199,7 @@ footer{font-size:.8rem;color:#a88754;margin-top:20px}
     <div class="small">CHAPTER TWO</div>
     <h1>One More Thing...</h1>
 
-    <p>
-      There is something I have wanted to tell you.
-    </p>
+    <p>There is something I have wanted to tell you.</p>
 
     <p>
       Somewhere along the way, I realized that you became someone
@@ -192,43 +227,63 @@ footer{font-size:.8rem;color:#a88754;margin-top:20px}
 </section>
 
 <script>
-function showPage(number){
-  document.querySelectorAll('.page').forEach(page=>{
-    page.classList.remove('active');
-  });
-  document.getElementById('page'+number).classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
 
-const music=document.getElementById('bgMusic');
-const musicButton=document.getElementById('musicButton');
-
-async function toggleMusic(){
-  if(music.paused){
-    try{
-      await music.play();
-      musicButton.textContent='♫ Music On';
-    }catch(error){
-      musicButton.textContent='♫ Try Again';
-    }
-  }else{
-    music.pause();
-    musicButton.textContent='♫ Music Off';
+async function playMusic(){
+  try{
+    await music.play();
+    musicButton.textContent = "♫ Music On";
+  }catch(error){
+    musicButton.textContent = "♫ Tap to Play Music";
   }
 }
 
+function toggleMusic(){
+  if(music.paused){
+    playMusic();
+  }else{
+    music.pause();
+    musicButton.textContent = "♫ Music Off";
+  }
+}
+
+// Try autoplay when the website opens
+window.addEventListener("load",()=>{
+  playMusic();
+});
+
+// Start music after the visitor's first interaction if autoplay was blocked
+document.addEventListener("click",()=>{
+  if(music.paused){
+    playMusic();
+  }
+},{once:true});
+
+function showPage(number){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page"+number).classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
 function createPetal(){
-  const petal=document.createElement('div');
-  petal.className='petal';
-  petal.textContent=Math.random()>.5?'✿':'✧';
-  petal.style.left=Math.random()*100+'vw';
-  petal.style.fontSize=(12+Math.random()*18)+'px';
-  petal.style.animationDuration=(5+Math.random()*6)+'s';
+  const petal=document.createElement("div");
+  petal.className="petal";
+  petal.textContent=Math.random()>.5?"✿":"✧";
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.fontSize=(12+Math.random()*18)+"px";
+  petal.style.animationDuration=(5+Math.random()*6)+"s";
   document.body.appendChild(petal);
+
   setTimeout(()=>petal.remove(),11000);
 }
+
 setInterval(createPetal,500);
 </script>
 
 </body>
 </html>
+
