@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,126 +9,140 @@
 <title>Dear Paola | 18th Birthday</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
-  font-family:Georgia,serif;
-  background:#fff8e9;
-  color:#60452e;
-  min-height:100vh;
-  overflow-x:hidden;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.page{
-  display:none;
-  min-height:100vh;
-  padding:70px 20px 40px;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  flex-direction:column;
+body {
+  font-family: Georgia, serif;
+  background: #fff8e9;
+  color: #60452e;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-.page.active{display:flex}
-
-.paper{
-  background:#fffdf5;
-  border:2px solid #e7c77d;
-  border-radius:18px;
-  padding:35px 25px;
-  max-width:650px;
-  width:100%;
-  box-shadow:0 8px 25px #9b754322;
-  position:relative;
-  z-index:2;
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 75px 20px 40px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
 }
 
-h1{
-  color:#a66d22;
-  font-size:clamp(2rem,7vw,3.5rem);
-  margin:15px 0;
+.page.active {
+  display: flex;
 }
 
-h2{color:#a66d22;margin:15px 0}
-
-p{
-  line-height:1.8;
-  margin:15px 0;
-  font-size:1.05rem;
+.paper {
+  background: #fffdf5;
+  border: 2px solid #e7c77d;
+  border-radius: 18px;
+  padding: 35px 25px;
+  max-width: 650px;
+  width: 100%;
+  box-shadow: 0 8px 25px #9b754322;
+  position: relative;
+  z-index: 2;
 }
 
-.small{
-  letter-spacing:4px;
-  font-size:.8rem;
-  color:#a88754;
+h1 {
+  color: #a66d22;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  margin: 15px 0;
 }
 
-button{
-  border:0;
-  background:#b98235;
-  color:white;
-  padding:13px 25px;
-  border-radius:30px;
-  font-size:1rem;
-  cursor:pointer;
-  margin:12px 5px;
+h2 {
+  color: #a66d22;
+  margin: 15px 0;
 }
 
-button:hover{background:#916025}
-
-.photo{
-  width:100%;
-  max-width:350px;
-  max-height:420px;
-  object-fit:cover;
-  border:8px solid white;
-  box-shadow:0 4px 15px #0002;
-  border-radius:8px;
-  margin:15px auto;
+p {
+  line-height: 1.9;
+  margin: 18px 0;
+  font-size: 1.05rem;
 }
 
-#musicButton{
-  position:fixed;
-  top:15px;
-  right:12px;
-  z-index:20;
-  padding:11px 17px;
-  font-size:.85rem;
+.small {
+  letter-spacing: 4px;
+  font-size: .8rem;
+  color: #a88754;
 }
 
-.sunflower{
-  position:fixed;
-  font-size:30px;
-  z-index:1;
-  pointer-events:none;
-  animation:sway 3s ease-in-out infinite alternate;
+/* FULL PHOTO - NO CROPPING */
+.photo {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border: 8px solid white;
+  box-shadow: 0 4px 15px #0002;
+  border-radius: 8px;
+  margin: 20px auto;
 }
 
-@keyframes sway{
-  from{transform:rotate(-15deg) translateY(0)}
-  to{transform:rotate(15deg) translateY(-15px)}
+button {
+  border: 0;
+  background: #b98235;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 12px 5px;
 }
 
-.petal{
-  position:fixed;
-  top:-30px;
-  color:#e7b94e;
-  pointer-events:none;
-  animation:fall linear forwards;
-  z-index:1;
+button:hover {
+  background: #916025;
 }
 
-@keyframes fall{
-  to{
-    transform:translateY(110vh) rotate(500deg);
-    opacity:0;
+#musicButton {
+  position: fixed;
+  top: 15px;
+  right: 12px;
+  z-index: 20;
+  padding: 11px 17px;
+  font-size: .85rem;
+}
+
+.sunflower {
+  position: fixed;
+  font-size: 30px;
+  z-index: 1;
+  pointer-events: none;
+  animation: sway 3s ease-in-out infinite alternate;
+}
+
+@keyframes sway {
+  from { transform: rotate(-15deg) translateY(0); }
+  to { transform: rotate(15deg) translateY(-15px); }
+}
+
+.petal {
+  position: fixed;
+  top: -30px;
+  color: #e7b94e;
+  pointer-events: none;
+  animation: fall linear forwards;
+  z-index: 1;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(500deg);
+    opacity: 0;
   }
 }
 
-footer{
-  font-size:.8rem;
-  color:#a88754;
-  margin-top:20px;
+footer {
+  font-size: .8rem;
+  color: #a88754;
+  margin-top: 20px;
 }
 </style>
 </head>
@@ -142,6 +157,7 @@ footer{
   <source src="18%20VIOLIN%20COVER%20One%20Direction%2010YearsOfOneDirection.mp3" type="audio/mpeg">
 </audio>
 
+<!-- SUNFLOWERS -->
 <div class="sunflower" style="top:8%;left:5%">🌻</div>
 <div class="sunflower" style="top:25%;right:6%;animation-delay:.5s">🌻</div>
 <div class="sunflower" style="bottom:10%;left:8%;animation-delay:1s">🌻</div>
@@ -151,55 +167,99 @@ footer{
 <div class="sunflower" style="top:43%;left:12%;animation-delay:1.8s">🌻</div>
 <div class="sunflower" style="top:40%;right:12%;animation-delay:.7s">🌻</div>
 
+<!-- PAGE 1 -->
 <section class="page active" id="page1">
   <div class="paper">
     <div class="small">A LITTLE SOMETHING FOR YOU</div>
+
     <h1>Dear Paola</h1>
-    <p>Some days deserve to be remembered, and today is one of them.</p>
+
+    <p>
+      Some days deserve to be remembered,
+      and today is one of them.
+    </p>
+
     <h2>Happy 18th Birthday! 🌻</h2>
-    <p>A little surprise, made especially for your special day.</p>
+
+    <p>
+      A little surprise, made especially for your special day.
+    </p>
+
     <button onclick="showPage(2)">Open Your Letter →</button>
+
     <footer>January 2027</footer>
   </div>
 </section>
 
+<!-- PAGE 2: FULL BIRTHDAY MESSAGE -->
 <section class="page" id="page2">
   <div class="paper">
+
     <div class="small">CHAPTER ONE</div>
+
     <h1>To the Birthday Girl</h1>
 
-    <img class="photo"
+    <img
+      class="photo"
       src="https://user85907.na.imgto.link/public/20261226/6ac094fbf4c51014d1e44f3d-happy.avif"
-      alt="Paola">
+      alt="Paola's birthday picture"
+    >
 
     <p>
-      Happy 18th Birthday, Paola! I hope this new chapter of your life
-      brings you genuine happiness, beautiful opportunities, and countless
-      reasons to smile.
+      Happy 18th Birthday, Pao!
+      Today marks another beautiful chapter of your life.
+      I hope you know how much I appreciate the person you are.
+      Your intelligence, leadership, and the way you connect with
+      people are some of the things I genuinely admire about you.
     </p>
 
     <p>
-      May you continue to grow into the person you dream of becoming.
-      Never stop believing in yourself, and may life be gentle with you
-      as you pursue everything your heart wishes for.
+      You have a presence that inspires people around you.
+      I hope you never lose the qualities that make you uniquely you.
+      Continue being confident, pursuing your dreams, and believing
+      in everything that you are capable of achieving.
     </p>
 
     <p>
-      You deserve a day filled with love, laughter, and wonderful memories.
-      Enjoy every moment of your special day!
+      As you enter another chapter of your life, I wish you good health,
+      genuine happiness, meaningful friendships, healthy relationships,
+      and opportunities that will help you grow into the person you
+      dream of becoming.
+    </p>
+
+    <p>
+      May you always be guided and protected in every path you choose.
+      May life give you more reasons to smile, more memories to treasure,
+      and more birthdays to celebrate.
+    </p>
+
+    <p>
+      You know how much I care about you and how much your presence
+      means to me. You deserve every beautiful thing life has to offer.
+      I hope this day reminds you how special and appreciated you are.
+    </p>
+
+    <p>
+      Happy 18th birthday again, Paola! ♡
     </p>
 
     <button onclick="showPage(1)">← Back</button>
     <button onclick="showPage(3)">One More Thing →</button>
+
   </div>
 </section>
 
+<!-- PAGE 3: CONFESSION -->
 <section class="page" id="page3">
   <div class="paper">
+
     <div class="small">CHAPTER TWO</div>
+
     <h1>One More Thing...</h1>
 
-    <p>There is something I have wanted to tell you.</p>
+    <p>
+      There is something I have wanted to tell you.
+    </p>
 
     <p>
       Somewhere along the way, I realized that you became someone
@@ -223,6 +283,7 @@ footer{
 
     <button onclick="showPage(2)">← Back</button>
     <button onclick="showPage(1)">Back to Beginning</button>
+
   </div>
 </section>
 
@@ -230,58 +291,65 @@ footer{
 const music = document.getElementById("bgMusic");
 const musicButton = document.getElementById("musicButton");
 
-async function playMusic(){
-  try{
+async function playMusic() {
+  try {
     await music.play();
     musicButton.textContent = "♫ Music On";
-  }catch(error){
+  } catch (error) {
     musicButton.textContent = "♫ Tap to Play Music";
   }
 }
 
-function toggleMusic(){
-  if(music.paused){
+function toggleMusic() {
+  if (music.paused) {
     playMusic();
-  }else{
+  } else {
     music.pause();
     musicButton.textContent = "♫ Music Off";
   }
 }
 
-// Try autoplay when the website opens
-window.addEventListener("load",()=>{
+// Attempt autoplay when the website opens
+window.addEventListener("load", () => {
   playMusic();
 });
 
-// Start music after the visitor's first interaction if autoplay was blocked
-document.addEventListener("click",()=>{
-  if(music.paused){
+// Fallback if browser blocks autoplay
+document.addEventListener("click", () => {
+  if (music.paused) {
     playMusic();
   }
-},{once:true});
+}, { once: true });
 
-function showPage(number){
-  document.querySelectorAll(".page").forEach(page=>{
+function showPage(number) {
+  document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
-  document.getElementById("page"+number).classList.add("active");
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("page" + number).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
-function createPetal(){
-  const petal=document.createElement("div");
-  petal.className="petal";
-  petal.textContent=Math.random()>.5?"✿":"✧";
-  petal.style.left=Math.random()*100+"vw";
-  petal.style.fontSize=(12+Math.random()*18)+"px";
-  petal.style.animationDuration=(5+Math.random()*6)+"s";
+// Falling petals and sparkles
+function createPetal() {
+  const petal = document.createElement("div");
+
+  petal.className = "petal";
+  petal.textContent = Math.random() > .5 ? "✿" : "✧";
+  petal.style.left = Math.random() * 100 + "vw";
+  petal.style.fontSize = (12 + Math.random() * 18) + "px";
+  petal.style.animationDuration = (5 + Math.random() * 6) + "s";
+
   document.body.appendChild(petal);
 
-  setTimeout(()=>petal.remove(),11000);
+  setTimeout(() => petal.remove(), 11000);
 }
 
-setInterval(createPetal,500);
+setInterval(createPetal, 500);
 </script>
 
 </body>
